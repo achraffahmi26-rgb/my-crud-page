@@ -7,7 +7,7 @@ a login screen followed by a searchable, paginated table of records
 > Learning/demo project. The login is a local demo check in the page source —
 > it is not real authentication and must not protect real data.
 
-![Records index](docs/screenshots/02-main.png)
+<p align="center"><img src="docs/screenshots/02-main.png" alt="Records index" width="760"></p>
 
 🎬 [Demo video](docs/demo.mp4) (12 s)
 
@@ -58,15 +58,15 @@ republished here.
 
 | Login | Records index |
 |---|---|
-| ![Login](docs/screenshots/01-login.png) | ![Records](docs/screenshots/02-main.png) |
+| <img src="docs/screenshots/01-login.png" alt="Login" width="430"> | <img src="docs/screenshots/02-main.png" alt="Records" width="430"> |
 
 | Add record | Search |
 |---|---|
-| ![Add](docs/screenshots/03-add.png) | ![Search](docs/screenshots/04-search.png) |
+| <img src="docs/screenshots/03-add.png" alt="Add" width="430"> | <img src="docs/screenshots/04-search.png" alt="Search" width="430"> |
 
 | In-page edit | Mobile |
 |---|---|
-| ![Edit](docs/screenshots/05-edit.png) | ![Mobile](docs/screenshots/06-mobile.png) |
+| <img src="docs/screenshots/05-edit.png" alt="Edit" width="430"> | <img src="docs/screenshots/06-mobile.png" alt="Mobile" width="240"> |
 
 Demo video: [docs/demo.mp4](docs/demo.mp4) (12 s)
 
