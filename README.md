@@ -1,4 +1,4 @@
-# CRUD Page
+# The Record Index — CRUD Records Manager
 
 A small **front-end-only** CRUD exercise in plain HTML, CSS and JavaScript:
 a login screen followed by a searchable, paginated table of records
