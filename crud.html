@@ -5,235 +5,241 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CRUD Page</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      background-color: #000;
-      color: #fff;
-    }
-    h1 {
-      text-align: center;
-      color: #ff0000;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-    .top-right {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      z-index: 1000;
-    }
-    .form-container {
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    input {
-      padding: 10px;
-      margin: 5px 5px 5px 0;
-      border: 1px solid #444;
-      border-radius: 5px;
-      background: #222;
-      color: #fff;
-      outline: none;
-      transition: 0.3s ease;
-    }
-    input:focus {
-      border-color: #ff0000;
-    }
-    button {
-      padding: 10px;
-      background-color: #ff0000;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: 0.3s ease;
-    }
-    button:hover {
-      background-color: #cc0000;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-    }
-    th, td {
-      border: 1px solid #444;
-      padding: 10px;
-      text-align: left;
-    }
-    th {
-      background-color: #111;
-      color: #ff0000;
-    }
-    td {
-      background-color: #222;
-      color: #fff;
-    }
-    button {
-      margin: 0 5px;
-    }
-    .pagination {
-      margin-top: 15px;
-      text-align: center;
-    }
-    .pagination button {
-      margin: 0 3px;
-      padding: 5px 10px;
-      border-radius: 3px;
-      border: 1px solid #444;
-      background: #222;
-      color: #fff;
-      cursor: pointer;
-    }
-    .pagination span {
-      margin: 0 5px;
-    }
+    * { box-sizing: border-box; }
+    body { font-family: Georgia, 'Times New Roman', serif; margin:0; padding:32px 28px 44px; background:#171512; color:#f3ead9; }
+    body::before{content:"RECORDS — INDEX"; display:block; max-width:1080px; margin:0 auto 10px; font-family:Arial,sans-serif; font-size:11px; letter-spacing:4px; color:#c98a2d;}
+    h1 { max-width:1080px; margin:0 auto 6px; font-size:46px; font-weight:400; letter-spacing:-1px; color:#f6efe0; border-bottom:3px double #c98a2d; padding-bottom:16px; }
+    .top-right { position:absolute; top:36px; right:28px; }
+    .form-container { max-width:1080px; margin:22px auto 0; display:flex; flex-wrap:wrap; gap:14px; align-items:end; }
+    .field { display:flex; flex-direction:column; gap:6px; flex:1 1 220px; }
+    .field label { font-family:Arial,sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#c9b896; }
+    input { padding:13px 14px; border:1px solid #4a4234; border-radius:2px; background:#211d17; color:#f6efe0; outline:none; font-family:Arial,sans-serif; font-size:15px; }
+    input:focus { border-color:#f2a33c; box-shadow:0 0 0 3px rgba(242,163,60,.18); }
+    input[aria-invalid="true"] { border-color:#e06c4f; }
+    button { padding:13px 22px; background:#f2a33c; color:#1c1508; border:1px solid #f2a33c; border-radius:2px; cursor:pointer; font-family:Arial,sans-serif; font-weight:700; letter-spacing:1px; text-transform:uppercase; font-size:12px; }
+    button:hover { background:#ffb84f; }
+    button.secondary { background:transparent; color:#e8dcc2; border-color:#5a5040; }
+    button:disabled { opacity:.35; cursor:not-allowed; }
+    #status { max-width:1080px; margin:14px auto 0; min-height:20px; font-family:Arial,sans-serif; font-size:14px; }
+    #status.error { color:#ff9a7a; } #status.ok { color:#b7d977; }
+    .count { max-width:1080px; margin:4px auto 0; color:#a99a7d; font-family:Arial,sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+    .table-wrap { max-width:1080px; margin:14px auto 0; overflow-x:auto; border-top:1px solid #c98a2d; }
+    table { width:100%; border-collapse:collapse; min-width:600px; }
+    th { font-family:Arial,sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#c98a2d; text-align:left; padding:14px 12px; border-bottom:1px solid #4a4234; }
+    td { padding:12px; border-bottom:1px solid #322b20; font-size:17px; word-break:break-word; }
+    td:nth-child(2){ font-family:Arial,sans-serif; font-size:14px; color:#d8c9a8; }
+    td.actions { white-space:nowrap; text-align:right; }
+    td.actions button { margin-left:6px; padding:8px 12px; }
+    td.actions button:last-child{ background:transparent; color:#ff9a7a; border-color:#6b4234; }
+    tr.editing td { background:#2b2113; }
+    .empty td { text-align:center; color:#a99a7d; padding:36px 10px; font-style:italic; }
+    .pagination { max-width:1080px; margin:20px auto 0; display:flex; justify-content:space-between; align-items:center; font-family:Arial,sans-serif; font-size:13px; letter-spacing:1px; }
+    .pagination button { background:transparent; color:#f2a33c; }
+    @media (max-width:640px){ body{padding:28px 16px 44px} h1{font-size:38px} .top-right{top:22px;right:16px} .form-container button{flex:1} }
   </style>
 </head>
 <body>
-  <div class="top-right">
-    <button onclick="logout()">Logout</button>
-  </div>
-  <h1>CRUD Page</h1>
+  <div class="top-right"><button type="button" id="logout-btn">Logout</button></div>
+  <h1>The Record Index</h1>
 
+  <form class="form-container" id="record-form" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Email" autocomplete="email" required />
+    </div>
+    <button type="submit" id="submit-btn">Add</button>
+    <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
+  </form>
 
   <div class="form-container">
-    <input type="text" id="name" placeholder="Name" />
-    <input type="email" id="email" placeholder="Email" />
-    <button onclick="addData()">Add</button>
+    <div class="field">
+      <label for="search">Search</label>
+      <input type="search" id="search" placeholder="Search by name or email..." />
+    </div>
   </div>
 
- 
-  <div class="form-container">
-    <input type="text" id="search" placeholder="Search by name or email..." onkeyup="searchData()" />
-  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p class="count" id="count"></p>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody id="data-table"></tbody>
-  </table>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Actions</th></tr></thead>
+      <tbody id="data-table"></tbody>
+    </table>
+  </div>
   <div class="pagination" id="pagination"></div>
 
   <script>
     const dataTable = document.getElementById("data-table");
     const paginationDiv = document.getElementById("pagination");
-    let data = JSON.parse(localStorage.getItem("data")) || [];
-    let filteredData = [...data];
-    let currentPage = 1;
+    const statusEl = document.getElementById("status");
+    const countEl = document.getElementById("count");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const searchInput = document.getElementById("search");
+    const submitBtn = document.getElementById("submit-btn");
+    const cancelBtn = document.getElementById("cancel-btn");
     const perPage = 5;
+    let currentPage = 1;
+    let editingId = null;
+
+    function loadData() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("data") || "[]");
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .filter(i => i && typeof i.name === "string" && typeof i.email === "string")
+          .map((i, idx) => ({ id: i.id ?? (Date.now() + idx), name: i.name, email: i.email }));
+      } catch { return []; }
+    }
+    let data = loadData();
+
+    function save() { localStorage.setItem("data", JSON.stringify(data)); }
+    function setStatus(msg, kind) {
+      statusEl.textContent = msg || "";
+      statusEl.className = kind || "";
+    }
+    function filtered() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) return [...data];
+      return data.filter(i => i.name.toLowerCase().includes(q) || i.email.toLowerCase().includes(q));
+    }
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function validate(name, email, excludeId) {
+      if (!name) return "Name is required.";
+      if (!email) return "Email is required.";
+      if (!EMAIL_RE.test(email)) return "Please enter a valid email address.";
+      const dup = data.some(i => i.id !== excludeId && i.email.trim().toLowerCase() === email.toLowerCase());
+      if (dup) return "This email already exists.";
+      return "";
+    }
+    function markInvalid(input, bad) { input.setAttribute("aria-invalid", bad ? "true" : "false"); }
 
     function renderTable() {
-      dataTable.innerHTML = "";
+      const rows = filtered();
+      const totalPages = Math.max(1, Math.ceil(rows.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
       const start = (currentPage - 1) * perPage;
-      const pageData = filteredData.slice(start, start + perPage);
-      pageData.forEach((item, index) => {
-        dataTable.innerHTML += `
-          <tr>
-            <td>${item.name}</td>
-            <td>${item.email}</td>
-            <td>
-              <button onclick="editData(${start + index})">Edit</button>
-              <button onclick="deleteData(${start + index})">Delete</button>
-            </td>
-          </tr>
-        `;
-      });
-      renderPagination();
-    }
+      const pageData = rows.slice(start, start + perPage);
 
-    function renderPagination() {
-      const totalPages = Math.ceil(filteredData.length / perPage);
-      paginationDiv.innerHTML = `
-        <button onclick="prevPage()" ${currentPage === 1 ? "disabled" : ""}>Prev</button>
-        <span>Page ${currentPage} of ${totalPages || 1}</span>
-        <button onclick="nextPage()" ${currentPage === totalPages || totalPages === 0 ? "disabled" : ""}>Next</button>
-      `;
-    }
-
-    function prevPage() {
-      if (currentPage > 1) {
-        currentPage--;
-        renderTable();
+      dataTable.replaceChildren();
+      if (pageData.length === 0) {
+        const tr = document.createElement("tr"); tr.className = "empty";
+        const td = document.createElement("td"); td.colSpan = 3;
+        td.textContent = data.length === 0
+          ? "No records yet. Add your first record above."
+          : "No records match your search.";
+        tr.appendChild(td); dataTable.appendChild(tr);
+      } else {
+        pageData.forEach(item => {
+          const tr = document.createElement("tr");
+          if (item.id === editingId) tr.className = "editing";
+          const tdName = document.createElement("td"); tdName.textContent = item.name;
+          const tdEmail = document.createElement("td"); tdEmail.textContent = item.email;
+          const tdActions = document.createElement("td"); tdActions.className = "actions";
+          const editBtn = document.createElement("button");
+          editBtn.type = "button"; editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => startEdit(item.id));
+          const delBtn = document.createElement("button");
+          delBtn.type = "button"; delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => deleteData(item.id));
+          tdActions.append(editBtn, delBtn);
+          tr.append(tdName, tdEmail, tdActions);
+          dataTable.appendChild(tr);
+        });
       }
+      countEl.textContent = rows.length === data.length
+        ? data.length + (data.length === 1 ? " record" : " records")
+        : rows.length + " of " + data.length + " records";
+      renderPagination(totalPages);
     }
 
-    function nextPage() {
-      const totalPages = Math.ceil(filteredData.length / perPage);
-      if (currentPage < totalPages) {
-        currentPage++;
-        renderTable();
-      }
+    function renderPagination(totalPages) {
+      paginationDiv.replaceChildren();
+      const prev = document.createElement("button");
+      prev.type = "button"; prev.textContent = "Prev"; prev.disabled = currentPage === 1;
+      prev.addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+      const span = document.createElement("span");
+      span.textContent = "Page " + currentPage + " of " + totalPages;
+      const next = document.createElement("button");
+      next.type = "button"; next.textContent = "Next"; next.disabled = currentPage >= totalPages;
+      next.addEventListener("click", () => { if (currentPage < totalPages) { currentPage++; renderTable(); } });
+      paginationDiv.append(prev, span, next);
     }
 
-    function addData() {
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      if (name && email) {
-        data.push({ name, email });
-        localStorage.setItem("data", JSON.stringify(data));
-        filteredData = [...data];
-        document.getElementById("name").value = "";
-        document.getElementById("email").value = "";
-        renderTable();
-      }
+    function resetForm() {
+      editingId = null;
+      nameInput.value = ""; emailInput.value = "";
+      markInvalid(nameInput, false); markInvalid(emailInput, false);
+      submitBtn.textContent = "Add"; cancelBtn.hidden = true;
     }
-
-    function editData(index) {
-      const name = prompt("Enter new name:", filteredData[index].name);
-      const email = prompt("Enter new email:", filteredData[index].email);
-      if (name && email) {
-        
-        const originalIndex = data.findIndex(item => item === filteredData[index]);
-        data[originalIndex] = { name, email };
-        localStorage.setItem("data", JSON.stringify(data));
-        filteredData = [...data];
-        renderTable();
-      }
-    }
-
-    function deleteData(index) {
-      if (confirm("Are you sure you want to delete this record?")) {
-        const originalIndex = data.findIndex(item => item === filteredData[index]);
-        data.splice(originalIndex, 1);
-        localStorage.setItem("data", JSON.stringify(data));
-        filteredData = [...data];
-        if ((currentPage - 1) * perPage >= filteredData.length && currentPage > 1) {
-          currentPage--;
-        }
-        renderTable();
-      }
-    }
-
-    function searchData() {
-      const query = document.getElementById("search").value.toLowerCase();
-      filteredData = data.filter(item =>
-        item.name.toLowerCase().includes(query) ||
-        item.email.toLowerCase().includes(query)
-      );
-      currentPage = 1;
+    function startEdit(id) {
+      const item = data.find(i => i.id === id);
+      if (!item) return;
+      editingId = id;
+      nameInput.value = item.name; emailInput.value = item.email;
+      submitBtn.textContent = "Save"; cancelBtn.hidden = false;
+      setStatus("Editing " + item.name + " — update the fields and press Save.", "");
       renderTable();
+      nameInput.focus();
+      nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    cancelBtn.addEventListener("click", () => { resetForm(); setStatus("Edit cancelled.", ""); renderTable(); });
+
+    document.getElementById("record-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const err = validate(name, email, editingId);
+      markInvalid(nameInput, !name);
+      markInvalid(emailInput, !!err && !!name);
+      if (err) { setStatus(err, "error"); (name ? emailInput : nameInput).focus(); return; }
+
+      if (editingId !== null) {
+        const item = data.find(i => i.id === editingId);
+        if (item) { item.name = name; item.email = email; }
+        save(); resetForm();
+        setStatus("Record updated.", "ok");
+        renderTable(); // search filter is preserved (searchInput untouched)
+      } else {
+        const item = { id: Date.now() + Math.random(), name, email };
+        data.push(item); save(); resetForm();
+        setStatus("Record added.", "ok");
+        // Preserve search; jump to the page containing the new record if it matches.
+        const rows = filtered();
+        const idx = rows.findIndex(i => i.id === item.id);
+        if (idx >= 0) currentPage = Math.floor(idx / perPage) + 1;
+        renderTable();
+      }
+    });
+
+    function deleteData(id) {
+      const item = data.find(i => i.id === id);
+      if (!item) return;
+      if (!confirm("Are you sure you want to delete this record?")) return;
+      data = data.filter(i => i.id !== id);
+      if (editingId === id) resetForm();
+      save();
+      setStatus("Record deleted.", "ok");
+      renderTable(); // preserves search, clamps page
     }
 
-    function logout() {
+    searchInput.addEventListener("input", () => { currentPage = 1; renderTable(); });
+    document.getElementById("logout-btn").addEventListener("click", () => {
       localStorage.setItem("isLoggedIn", "false");
       window.location.href = "index.html";
-    }
+    });
 
-    function checkLogin() {
-      if (localStorage.getItem("isLoggedIn") !== "true") {
-        window.location.href = "index.html";
-      }
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "index.html";
+    } else {
+      renderTable();
     }
-
-    checkLogin();
-    renderTable();
   </script>
 </body>
 </html>
